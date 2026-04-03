@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Land Builder - Hex Tile Puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Top HUD -->
+        <div id="top-hud">
+            <div id="level-display">
+                <span id="level-label">Level</span>
+                <span id="level-number">1</span>
+            </div>
+            <div id="star-display">
+                <span id="star-icon">&#9733;</span>
+                <span id="star-count">0</span>
+                <span id="star-separator">/</span>
+                <span id="star-goal">20</span>
+            </div>
+            <div id="coin-display">
+                <span id="coin-icon">&#9679;</span>
+                <span id="coin-count">0</span>
+            </div>
+        </div>
+
+        <!-- Tiles remaining -->
+        <div id="tiles-remaining">
+            <span id="tiles-icon">&#9646;</span>
+            <span id="tiles-count">15</span>
+            <span> left</span>
+        </div>
+
+        <!-- Tile Queue (upcoming tiles) -->
+        <div id="tile-queue">
+            <div class="queue-slot" id="queue-1"></div>
+            <div class="queue-slot" id="queue-2"></div>
+            <div class="queue-slot" id="queue-3"></div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div id="bottom-controls">
+            <button id="btn-undo" title="Undo">&#8630;</button>
+            <button id="btn-rotate-left" title="Rotate Left">&#8634;</button>
+            <div id="current-tile-preview"></div>
+            <button id="btn-rotate-right" title="Rotate Right">&#8635;</button>
+            <button id="btn-place" title="Place Tile">&#10003;</button>
+        </div>
+
+        <!-- Level Complete Overlay -->
+        <div id="level-complete" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>Level Complete!</h2>
+                <div id="result-stars">
+                    <span class="result-star">&#9733;</span>
+                    <span class="result-star">&#9733;</span>
+                    <span class="result-star">&#9733;</span>
+                </div>
+                <p id="result-score">Stars earned: <span id="final-stars">0</span></p>
+                <button id="btn-next-level">Next Level</button>
+            </div>
+        </div>
+
+        <!-- Main Menu Overlay -->
+        <div id="main-menu" class="overlay">
+            <div class="overlay-content menu-content">
+                <h1>Land Builder</h1>
+                <p class="subtitle">Hex Tile Puzzle</p>
+                <button id="btn-play" class="menu-btn">Play</button>
+                <button id="btn-level-select" class="menu-btn secondary">Level Select</button>
+            </div>
+        </div>
+
+        <!-- Level Select Overlay -->
+        <div id="level-select" class="overlay hidden">
+            <div class="overlay-content level-select-content">
+                <h2>Select Level</h2>
+                <div id="level-grid"></div>
+                <button id="btn-back-menu" class="menu-btn secondary">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/hex-grid.js"></script>
+    <script src="js/terrain-assets.js"></script>
+    <script src="js/tile-generator.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
